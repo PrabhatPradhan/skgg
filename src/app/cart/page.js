@@ -33,7 +33,6 @@ export default function CartPage() {
     const storedCart = JSON.parse(localStorage.getItem("cart") || "[]");
     setCartItems(storedCart);
 
-    console.log(storedCart);
 
     let storedUser = null;
     try {
@@ -56,57 +55,73 @@ export default function CartPage() {
     window.dispatchEvent(new Event("cartUpdated"));
   };
 
+
   // 💳 Razorpay Payment
-  const loadRazorpay = (amount, itemNames) => {
-    if (!razorpayLoaded) {
-      alert("Payment system is loading, please try again in a moment.");
+  const loadRazorpay = async (amount, itemNames) => {
+  if (!razorpayLoaded) {
+    alert("Payment system is loading, please try again in a moment.");
+    return;
+  }
+
+  try {
+    // Step 1️⃣ — Create order via backend
+    const orderRes = await fetch("/api/create-razorpay-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount }),
+    });
+    const orderData = await orderRes.json();
+
+    if (!orderData?.id) {
+      alert("Failed to initialize payment order.");
       return;
     }
 
     const options = {
-      key: "rzp_live_RQ80xbBVO2uAeX",
-      amount: 1 * 100,
-      currency: "INR",
+      key:  process.env.RAZORPAY_KEY_ID, // 🔑 Your Razorpay key ID
+      amount: orderData.amount,
+      currency: orderData.currency,
       name: "PSD Album Shop",
       description: `Buying: ${itemNames}`,
-     handler: function (response) {
-            const userData = JSON.parse(localStorage.getItem("user") || "{}"); // ensure user exists
+      order_id: orderData.id, // ✅ Razorpay Order ID here
+      handler: async function (response) {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
 
-            const orderData = {
-              user_id: userData.id,
-              amount: amount,
-              payment_id: response.razorpay_payment_id,
-              items: cartItems.map((item) => ({
-                id: item.id,
-                name: item.name,
-                price: item.price,
-                url: item.url_key,
-              })),
-            };
+        const orderSaveData = {
+          user_id: userData.id,
+          amount: amount,
+          razorpay_order_id: response.razorpay_order_id,
+          payment_id: response.razorpay_payment_id,
+          signature: response.razorpay_signature,
+          items: cartItems.map((item) => ({
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            url: item.url_key,
+          })),
+        };
 
-           
-            (async () => {
-              try {
-                const res = await OrderAPI.saveOrder(orderData);
-               
-                setOrderDetails({
-                    payment_id: response.razorpay_payment_id,
-                    items: orderData.items,
-                    amount: amount,
-                  });
-                  setOrderSuccess(true);
+        try {
+          // Step 2️⃣ — Save order to backend
+          const res = await OrderAPI.saveOrder(orderSaveData);
 
-                // Clear cart
-                localStorage.removeItem("cart");
-                setCartItems([]);
-                window.dispatchEvent(new Event("cartUpdated"));
-              } catch (err) {
-                console.error("Order save failed:", err);
-                alert("⚠️ Failed to save order. Please contact support.");
-              }
-            })();
-          },
+          setOrderDetails({
+            order_id: response.razorpay_order_id,
+            payment_id: response.razorpay_payment_id,
+            amount,
+            items: orderSaveData.items,
+          });
+          setOrderSuccess(true);
 
+          // Clear cart
+          localStorage.removeItem("cart");
+          setCartItems([]);
+          window.dispatchEvent(new Event("cartUpdated"));
+        } catch (err) {
+          console.error("Order save failed:", err);
+          alert("⚠️ Failed to save order. Please contact support.");
+        }
+      },
       prefill: {
         name: user?.name || "",
         email: user?.email || "",
@@ -117,7 +132,12 @@ export default function CartPage() {
 
     const rzp = new window.Razorpay(options);
     rzp.open();
-  };
+  } catch (err) {
+    console.error("Razorpay init failed:", err);
+  }
+};
+
+
 
   // 🛍️ Buy single item
   const handleBuyNow = (item) => {
@@ -140,13 +160,14 @@ export default function CartPage() {
 
     if (cartItems.length === 0) return;
 
-    const totalAmount = cartItems.reduce((sum, item) => sum + (item.price || 99), 0);
+    const totalAmount = cartItems.reduce((sum, item) => sum + parseFloat(item.price||0 ),0);
+
     const itemNames = cartItems.map((i) => i.name).join(", ");
     loadRazorpay(totalAmount, itemNames);
   };
 
-  // 🧮 Total Price
-  const totalPrice = cartItems.reduce((sum, item) => sum + (item.price || 99), 0);
+ 
+  const totalPrice = cartItems.reduce((sum, item) => sum + parseFloat(item.price||0 ),0);
 
   return (
     <>
@@ -267,7 +288,7 @@ export default function CartPage() {
             <span className="text-right">₹{item.price}</span>
             <span className="text-center">
               <a
-                href={`/${item.url}`}
+                href={`${item.url}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:underline"

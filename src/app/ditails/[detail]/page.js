@@ -97,9 +97,9 @@ export default function DetailPage({ params }) {
     <>
       <Navbar /> {/* 🟢 Will auto-update when cartUpdated event triggers */}
 
-      <div className="p-6 flex flex-col lg:flex-row gap-8 min-h-screen">
+      <div className="p-4 flex flex-col lg:flex-row gap-8 min-h-screen">
         {/* Left: Gallery Section */}
-        <div className="lg:w-2/3 w-full">
+        <div className="w-full">
           <div className="flex flex-row justify-between items-center">
             <h1 className="text-3xl font-bold mb-6">{album.name}</h1>
 
@@ -115,11 +115,11 @@ export default function DetailPage({ params }) {
         </div>
 
         {/* Right: Inquiry Form */}
-        <div className="lg:w-1/3 w-full">
+        {/* <div className="lg:w-1/3 w-full">
           <div className="sticky top-24 bg-white p-6 rounded shadow-md border">
             <Fromright albumId={album.id} />
           </div>
-        </div>
+        </div> */}
       </div>
 
       <footer className="bg-gray-800 text-white py-4 text-center text-sm flex flex-row justify-around">

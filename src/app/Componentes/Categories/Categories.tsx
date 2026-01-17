@@ -11,6 +11,7 @@ interface Album {
   name: string;
   image: string;
   url_key: string;
+  price: number
 }
 
 interface Category {
@@ -96,7 +97,7 @@ export default function AlbumCategories() {
 
                     {/* 👇 Demo Price Added Here */}
                     <p className="text-lg font-semibold text-green-600 mb-4">
-                      ₹99 / Album
+                      ₹{album.price} / Album
                     </p>
 
                     <div className="flex justify-center gap-3">

@@ -18,8 +18,8 @@ export default function WeddingOffer() {
 
     return () => clearInterval(interval);
   }, [images.length]);
-  const phoneNumber = "919990144668"; // replace with your number (include country code, no + sign)
-  const messageText = "Hi, I want to book a service via your website.";
+  const phoneNumber = "917827447274"; // replace with your number (include country code, no + sign)
+  const messageText = "Hi";
   
   const whatsappMessage = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(messageText)}`;
   

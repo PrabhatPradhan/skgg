@@ -184,8 +184,8 @@ export default function Navbar() {
           </div>
 
           <Link href="/courses">Courses</Link>
-          <Link href="/invitationVideo">Invitation Video</Link>
-          <Link href="/clipArt">Clip Art</Link>
+          <Link href="/widdingVideo">Widding Video</Link>
+          {/*<Link href="/clipArt">Clip Art</Link>*/}
           <Link href="/feedback">Client</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/cart" className="relative flex items-center">
@@ -390,8 +390,8 @@ export default function Navbar() {
           <Link href="/courses" onClick={() => setOpen(false)}>
             Courses
           </Link>
-          <Link href="/invitationVideo" onClick={() => setOpen(false)}>
-            Invitation Video
+          <Link href="/widdingVideo" onClick={() => setOpen(false)}>
+            Widding Video
           </Link>
           <Link href="/clipArt" onClick={() => setOpen(false)}>
             Clip Art
