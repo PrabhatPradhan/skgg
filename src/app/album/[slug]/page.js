@@ -33,13 +33,13 @@ export default function AlbumDetailPage() {
   const handleAddToCart = (album) => {
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
     const alreadyInCart = existingCart.find((item) => item.id === album.id);
-
+console.log(album);
     const product = {
       id: album.id,
       name: album.name,
       image: album.image,
-      price: album.price || 99, // 💰 demo price
-      url_key: album.url_key,
+      price: album.price ,
+      url_key: album.download_url,
     };
 
     if (!alreadyInCart) {
@@ -80,7 +80,7 @@ export default function AlbumDetailPage() {
         {/* Albums Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {albums.map((album) => {
-            const demoPrice = album.price || Math.floor(Math.random() * 200) + 99; // 💵 Random demo price
+            
 
             return (
               <div
@@ -103,7 +103,7 @@ export default function AlbumDetailPage() {
 
                   {/* 💰 Demo Price */}
                   <p className="text-lg font-bold text-green-600 mb-3">
-                    ₹{demoPrice}
+                    ₹{album.price}
                   </p>
 
                   <div className="flex justify-between gap-2">

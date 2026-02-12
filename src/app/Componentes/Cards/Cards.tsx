@@ -53,14 +53,16 @@ export default function CardsSection() {
               Album Designing
             </h4>
             <h3 className="text-2xl font-semibold text-gray-900 mb-4 leading-snug">
-              Premium Album Designing Starting At Just ₹35!
+              Premium Album Designing Starting At Just ₹40!
             </h3>
-            <Link
-              href={categories[0] ? `/album/${categories[0].url_key}` : '#'}
-              className="inline-block bg-black text-white px-6 py-3 rounded-xl font-medium hover:bg-gray-900 transition"
-            >
-              Book Now
-            </Link>
+           <Link
+  href={`https://wa.me/917827447274?text=${encodeURIComponent("Hi, I want to book a wedding album Designing Service")}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-block bg-black text-white px-6 py-3 rounded-xl font-medium hover:bg-gray-900 transition"
+>
+  Book Now
+</Link>
           </div>
 
           {/* Image */}
@@ -80,17 +82,20 @@ export default function CardsSection() {
           {/* Text */}
           <div className="lg:w-1/2 text-center lg:text-left">
             <h4 className="text-sm font-bold text-yellow-600 tracking-widest uppercase mb-2">
-              WhatsApp Group
+              Limited Time Mega Offer! 
             </h4>
             <h3 className="text-2xl font-semibold text-gray-900 mb-2 leading-snug">
-              Join Our WhatsApp Group For Just ₹299/Month.
+              4000+ Premium PSD Files – सिर्फ ₹1500 में!
             </h3>
             <p className="text-gray-600 mb-4">
-              Get Access to Premium PSD Templates Worth ₹5000
+               4000 PSDs = ₹0.37 per file! (हर Designer के लिए Best Investment!
+आज लो – सालभर कमाओ)
             </p>
             <Link
-              href={categories[1] ? `/album/${categories[1].url_key}` : '#'}
-              className="inline-block bg-black text-white px-6 py-3 rounded-xl font-medium hover:bg-gray-900 transition"
+              href="https://rzp.io/rzp/aKudGAQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-yellow-400 text-black px-6 py-3 rounded font-semibold hover:bg-yellow-300 transition"
             >
               Book Now
             </Link>
